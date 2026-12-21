@@ -1,0 +1,45 @@
+@font-face{font-family:"Londrina Solid";src:url(../assets/fonts/londrina-solid-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Londrina Solid";src:url(../assets/fonts/londrina-solid-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../assets/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../assets/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Kalam;src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--encre:#16242c;--nuit:#1d3d45;--mer:#2f6f73;--papier:#dfe3d3;--craie:#eef0e2;--jaune:#e9b93a;--rouge:#c8412f;--brique:#a83222;--titre:"Londrina Solid","Arial Narrow",sans-serif;--texte:"Alegreya Sans","Trebuchet MS",sans-serif;--main:Kalam,"Comic Sans MS",cursive;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--encre);touch-action:manipulation}
+body{font:400 20px/1.35 var(--texte);color:var(--encre)}
+#jeu{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:var(--encre)}
+#scene{position:absolute;inset:0;transition:opacity .25s}
+#scene.fondu{opacity:0}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:36px}h3{font-size:25px;margin-top:14px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:22px}
+small{font-size:17px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:4px solid var(--jaune);outline-offset:3px}
+.btn{font:400 23px/1.1 var(--titre);background:var(--papier);color:var(--encre);border:3px solid var(--encre);padding:9px 16px 10px;transition:transform .1s,background .15s}
+.btn:hover:not(:disabled){background:var(--jaune)}
+.btn:active:not(:disabled){transform:translateY(3px)}
+.btn:disabled{opacity:.45}
+.btn.fort{background:var(--brique);color:var(--craie)}
+.btn.fort:hover:not(:disabled){background:var(--encre)}
+.btn.fait{background:var(--mer);color:var(--craie)}.btn.fait:hover:not(:disabled){color:var(--encre)}
+.btn.ici{background:var(--jaune)}
+.btn.mince{font-size:20px;padding:3px 12px 5px}
+.ligne{display:flex;gap:12px;flex-wrap:wrap}
+svg{display:block}
+#voile{position:absolute;inset:0;background:rgb(22 36 44/.78);display:grid;place-items:center;z-index:20}
+.panneau{background:var(--papier);width:760px;max-height:690px;display:flex;flex-direction:column;border:5px solid var(--encre);animation:pose .22s ease-out}
+.panneau.petit{width:560px}.panneau.large{width:1130px}
+.panneau>header{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:var(--encre);color:var(--craie)}
+.panneau>header h2{margin:0;font-size:32px}
+.panneau .corps{padding:20px 22px;overflow:auto}
+@keyframes pose{from{transform:translateY(40px) rotate(-1deg);opacity:0}}
+#message{position:absolute;left:50%;top:60px;transform:translate(-50%,-140px);background:var(--jaune);border:4px solid var(--encre);padding:8px 20px;font:400 24px/1.2 var(--titre);z-index:40;transition:transform .25s;max-width:760px}
+#message.vu{transform:translate(-50%,0)}
+.reglage{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;font-size:22px}
+input[type=range]{width:230px;height:34px;accent-color:var(--brique)}input[type=checkbox]{width:26px;height:26px;accent-color:var(--brique);vertical-align:-5px;margin:0 8px 0 0}
+#tourner{display:none;position:fixed;left:16px;right:16px;bottom:24px;color:var(--craie);text-align:center;font-size:18px}
+@media(orientation:portrait) and (max-width:700px){#tourner{display:block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

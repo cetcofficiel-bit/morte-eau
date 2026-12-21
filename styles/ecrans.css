@@ -1,0 +1,113 @@
+.paysage{position:absolute;inset:0;width:100%;height:100%}
+.faisceau{animation:faisceau 9s ease-in-out infinite alternate}
+@keyframes faisceau{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+.houle{animation:houle 7s ease-in-out infinite alternate}.houle.lente{animation-duration:11s}
+@keyframes houle{from{transform:translateX(0)}to{transform:translateX(70px)}}
+.navire{animation:flotte 5s ease-in-out infinite alternate}
+@keyframes flotte{from{transform:translateY(0)}to{transform:translateY(9px)}}
+.navire.part{animation:part 60s linear forwards}@keyframes part{to{transform:translateX(-420px)}}
+/* Titre */
+.bloc-titre{position:absolute;left:64px;top:36px;width:800px;color:var(--craie)}
+.bloc-titre h1{font-size:168px;font-weight:900;line-height:.84;margin:0 0 14px;white-space:nowrap}
+.bloc-titre p{font-size:26px;line-height:1.2;margin-bottom:22px}
+.bloc-titre nav{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.mention{position:absolute;right:28px;bottom:14px;margin:0;color:var(--craie);font-size:18px}
+/* Feuilles */
+.feuille{position:absolute;background:var(--papier);border:5px solid var(--encre);padding:26px 30px;overflow:auto}
+.prologue .feuille{left:70px;top:90px;width:560px;font-size:23px}
+.courrier{left:60px;top:70px;width:560px;max-height:590px}.courrier h2{font-size:46px}
+.gazette{right:60px;top:100px;width:540px;max-height:570px}
+.gazette ul,.decision ul{list-style:none;padding:0}.gazette li{padding:8px 0;border-bottom:2px solid var(--gris,#aab3a6)}
+.gazette li.mort{font-weight:700;color:var(--brique)}
+.bilan{font:400 22px/1.25 var(--titre)}
+/* Consultation */
+.decor{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}
+#mer{transition:transform 1.2s ease-in-out}
+.barque{animation:flotte 3s ease-in-out infinite alternate}
+.lampe-plafond{transform-origin:640px 0;animation:balance 6s ease-in-out infinite alternate}@keyframes balance{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+#poutre{position:absolute;inset:0 0 auto;height:44px;background:var(--encre);color:var(--craie);display:flex;align-items:center;gap:30px;padding:0 20px;font:400 22px/1 var(--titre);white-space:nowrap;font-variant-numeric:tabular-nums;z-index:3}
+#poutre button{margin-left:auto;color:var(--encre)}
+#visiteur{position:absolute;left:408px;top:62px;width:424px;height:498px;overflow:hidden}
+#visiteur .portrait{width:424px;height:498px}
+#visiteur.entre{animation:entre .85s ease-out}#visiteur.sort{animation:sort .62s ease-in forwards}
+@keyframes entre{0%{transform:translateX(330px);opacity:0}35%{opacity:1;transform:translate(200px,8px)}65%{transform:translate(70px,-3px)}100%{transform:none}}
+@keyframes sort{to{transform:translateX(-300px);opacity:0}}
+.souffle{animation:souffle 3.6s ease-in-out infinite alternate;transform-origin:200px 470px}@keyframes souffle{to{transform:scaleY(1.012)}}
+.tete{animation:tete 5s ease-in-out infinite alternate}@keyframes tete{from{transform:translateY(0)}to{transform:translateY(3px)}}
+.oeil{animation:cligne 4.7s infinite}@keyframes cligne{0%,95%,100%{transform:scaleY(1)}97.500%{transform:scaleY(.08)}}
+.mouette{animation:flotte 1.7s ease-in-out infinite alternate}
+.b{display:none}.b.neutre{display:block}
+#visiteur[data-humeur] .b{display:none}
+[data-humeur=neutre] .neutre,[data-humeur=content] .content,[data-humeur=fache] .fache,[data-humeur=mal] .mal,[data-humeur=parle] .parle{display:block!important}
+.sourcil{transition:transform .25s}
+[data-humeur=fache] .sg{transform:rotate(16deg) translateY(5px)}[data-humeur=fache] .sd{transform:rotate(-16deg) translateY(5px)}
+[data-humeur=mal] .sg{transform:rotate(-14deg)}[data-humeur=mal] .sd{transform:rotate(14deg)}
+[data-humeur=content] .sourcil{transform:translateY(-5px)}
+#outils{position:absolute;left:34px;top:374px;width:316px;display:flex;justify-content:space-between}
+#outils button,#bureau button{position:relative;transform-origin:50% 0;transition:transform .15s}
+#outils button{width:60px;height:160px}#outils svg{width:60px;height:120px}
+#outils span{display:block;width:64px;margin-left:-2px;font:400 19px/1.1 var(--titre);color:var(--craie);text-align:center;margin-top:3px}
+#outils button:hover:not(:disabled){transform:rotate(-5deg)}#outils button.sert svg{opacity:.5}
+#outils button:disabled svg{opacity:.75}
+#bureau{position:absolute;left:26px;top:576px;display:flex;gap:10px}
+#bureau button{width:104px;color:var(--craie);font:400 21px/1 var(--titre)}#bureau svg{height:104px;margin:auto}
+#bureau button:hover:not(:disabled){transform:translateY(-7px)}#bureau button:disabled{opacity:.45}
+#parole{position:absolute;left:366px;top:444px;width:488px;min-height:104px;background:var(--craie);border:4px solid var(--encre);padding:11px 18px;font-size:21px;line-height:1.25;z-index:2}
+#parole p{margin:0}
+#questions{position:absolute;left:366px;top:575px;width:488px;display:flex;gap:7px;z-index:2}
+#questions .btn{flex:auto;font-size:19px;padding:7px 6px 9px}
+#tampons{position:absolute;left:366px;top:630px;width:488px;display:flex;gap:10px}
+#tampons button{flex:1;height:76px;font:900 34px/1 var(--titre);color:var(--craie);border:4px solid var(--craie);background:var(--mer);transition:transform .12s}
+#tampons button:nth-child(2){background:var(--jaune);color:var(--encre)}#tampons button:nth-child(3){background:var(--brique)}
+#tampons button:hover:not(:disabled){transform:translateY(-6px) rotate(-1deg)}#tampons button:disabled{opacity:.35}
+#armoire{position:absolute;left:876px;top:58px;width:380px}#armoire span{display:block;background:var(--papier);font:400 21px/1 var(--titre);padding:5px 0 7px;margin-top:-3px}
+#armoire:hover:not(:disabled) span{background:var(--jaune)}
+#carnet{position:absolute;left:880px;top:326px;width:372px;height:382px;background:var(--craie);border:4px solid var(--encre);padding:12px 18px;font:400 18px/1.22 var(--main);overflow:auto;transform:rotate(.6deg)}
+#carnet h2{font-size:29px;margin-bottom:2px}#carnet p{margin:0 0 5px}
+#carnet dl{display:grid;grid-template-columns:auto auto auto 1fr;gap:0 10px;margin:4px 0}#carnet dd{margin:0;font-weight:700;color:var(--brique)}
+#carnet ul{list-style:none;padding:0;margin:0 0 5px}#carnet li.vide{opacity:.6}
+.alerte{color:var(--brique)}.retenu{border-top:2px solid var(--mer);padding-top:4px}.retenu b{font:400 19px var(--titre);margin-right:6px}
+#conseil{position:absolute;left:408px;top:52px;width:424px;background:var(--jaune);border:3px solid var(--encre);text-align:center;font:400 20px/1.15 var(--titre);padding:5px 12px 7px;z-index:3}
+#fiche{position:absolute;left:366px;top:560px;width:488px;height:156px;background:var(--craie);border:4px solid var(--encre);z-index:4;padding:12px 18px;animation:pose .2s}
+#fiche small,#fiche>b{display:block}#fiche>b{font:400 27px var(--titre)}#fiche p{margin:22px 0 0;font-size:19px}
+#fiche strong{position:absolute;right:26px;top:4px;font:900 48px/1 var(--titre);border:6px solid;padding:3px 14px 7px;transform:rotate(-7deg);animation:tampon .26s .36s both cubic-bezier(.5,0,1,1)}
+#fiche .SOIGNER{color:var(--mer)}#fiche .EVACUER{color:#8a6200}#fiche .RENVOYER{color:var(--brique)}
+@keyframes tampon{from{transform:rotate(-16deg) scale(3);opacity:0}}
+#fiche .btn{position:absolute;right:16px;bottom:12px}
+/* Examens */
+.outil .corps{padding:0}.examen>svg{width:750px;height:469px}.examen .sonde{cursor:none;touch-action:none}
+.gestes{display:flex;gap:10px;align-items:center;padding:14px 18px;flex-wrap:wrap}.gestes .consigne{flex:1 1 100%;margin:0;font-size:22px;min-height:30px}
+.onde{animation:onde 1.3s infinite}.onde.coeur{animation-duration:.85s}.onde.galop{animation-duration:.42s}.onde.lent{animation-duration:1.5s}.onde.siffle{stroke-dasharray:4 9}.onde.clapote{stroke-dasharray:22 12;stroke-width:11}
+@keyframes onde{from{transform:scale(.5);opacity:1}to{transform:scale(1.2);opacity:0}}
+/* Papiers, almanach, remèdes */
+.papiers,.livre{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.livret,.registre,.page{background:var(--craie);border:3px solid var(--encre);padding:18px 22px;position:relative}
+.livret{border-left:18px solid var(--rouge)}.registre{border-left:18px solid var(--mer)}
+.papiers h3,.page h3:first-child{margin-top:0}
+.photo{position:absolute;right:18px;top:18px;width:118px;height:138px;overflow:hidden;border:4px solid var(--encre);background:var(--mer)}
+.champ{display:block;width:100%;text-align:left;font:400 23px/1.2 var(--main);border-bottom:2px solid var(--encre);padding:6px 4px}.champ small{display:block;font:400 17px/1 var(--texte)}
+.livret .champ:nth-of-type(-n+3){max-width:320px}button.champ:hover{background:var(--jaune)}
+.intol{margin:16px 0 0;font-weight:700}.registre p{margin:16px 0 0}
+.index button{display:block;width:100%;text-align:left;font:400 22px/1 var(--titre);padding:5px 10px 7px}.index button:hover{background:var(--papier)}.index button.ici{background:var(--encre);color:var(--craie)}
+.embleme svg{width:210px;height:140px;margin:2px 0 8px}.annot{font:400 20px/1.3 var(--main);color:var(--mer)}
+.labo{display:grid;grid-template-columns:330px 1fr 290px;gap:24px}
+.bocaux button,.rayon button{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 10px;border-bottom:2px solid var(--encre)}
+.bocaux i,.rayon i{width:24px;height:28px;border:3px solid var(--encre)}.bocaux button:hover:not(:disabled),.rayon button:hover:not(:disabled){background:var(--jaune)}.bocaux .ici{background:var(--jaune)}.bocaux button:disabled:not(.ici),.rayon button:disabled{opacity:.5}
+.paillasse{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.paillasse .consigne{font:400 25px/1.1 var(--titre);margin:0}
+.verrerie{display:flex;align-items:flex-end;gap:14px;background:var(--mer);border:4px solid var(--encre);padding:16px 24px;width:100%;justify-content:center}.verrerie svg:first-child{width:220px}.verrerie svg:last-child{width:86px}
+.bases{justify-content:center}.bases .btn{font-size:20px}.regle h3{margin-top:0}.regle li{margin-bottom:8px}
+/* Soir */
+.evenement,.comptes{background:var(--nuit)}
+.vignette{position:absolute;left:50px;top:148px;width:650px;border:6px solid var(--papier)}
+.recit{position:absolute;left:744px;top:142px;width:480px;color:var(--craie);font-size:23px}.recit h2{font-size:46px}
+.choix{display:flex;flex-direction:column;gap:10px}.choix button{text-align:left;background:var(--papier);color:var(--encre);border:4px solid var(--encre);padding:10px 16px}.choix button:hover:not(:disabled){background:var(--jaune)}.choix button:disabled{opacity:.6}
+.choix b{display:block;font:400 25px/1.1 var(--titre)}.choix small{display:block}
+.cahier{left:50px;top:36px;width:530px;bottom:36px;padding:20px 28px}
+.cahier table{width:100%;border-collapse:collapse}.cahier td{padding:3px 0;border-bottom:2px solid #aab3a6}.cahier td:last-child,.dep>span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.cahier small{display:block;line-height:1.1;font-weight:400}
+.dep{display:flex;justify-content:space-between;padding:4px 0}.dep small{padding-left:34px}.total{margin:8px 0 12px;font-size:21px}
+.boutique{position:absolute;left:620px;top:36px;width:610px;color:var(--craie)}
+.rayon{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px}.rayon button{background:var(--papier);color:var(--encre);border:3px solid var(--encre);grid-template-columns:26px 1fr;gap:0 10px;padding:5px 10px;line-height:1.15}.rayon i{grid-row:span 2}
+.rayon.grand{grid-template-columns:1fr;margin-top:12px}.rayon.grand button{grid-template-columns:1fr auto}.rayon.grand b{font:400 22px var(--titre)}.rayon.grand span{grid-row:2;grid-column:1/-1;font-size:18px}
+.decision .feuille:last-child{left:60px;top:70px;width:520px}.decision .gazette{top:70px;max-height:600px;font-size:19px}
+.fin .feuille{left:60px;top:60px;width:560px;font-size:21px;max-height:620px}.fin h1{font-size:64px}
+.grille-fins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grille-fins figure{margin:0}.grille-fins figure>:first-child{position:relative;width:100%;aspect-ratio:16/9;height:auto;border:4px solid var(--encre)}.grille-fins figcaption{padding-top:6px;line-height:1.15}.cachee div{background:var(--mer)}
